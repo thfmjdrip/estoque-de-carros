@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: postgres_carro
+    environment:
+      POSTGRES_DB: estoque_db
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: 123
+    ports:
+      - "5455:5432" # Mapeia a porta 5455 (externa) para a 5432 (padrão do Postgres)
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
